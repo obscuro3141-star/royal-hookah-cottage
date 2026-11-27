@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Hookah's Cottage — Garden Dining in Butwal</title>
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET (Dark Green & Warm Gold Cosy Garden Palette)
+       ========================================================================== */
+    :root {
+      --bg-page: #0d2118;
+      --bg-card: #153225;
+      --bg-card-inner: #10281d;
+      --bg-input: #0b1b14;
+      --gold-primary: #d4a853;
+      --gold-light: #e5c27b;
+      --gold-dark: #9c762e;
+      --text-main: #f3efe6;
+      --text-muted: #a8b8ae;
+      --border-gold: rgba(212, 168, 83, 0.25);
+      --border-gold-strong: rgba(212, 168, 83, 0.55);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      padding: 16px 14px 40px;
+    }
+
+    /* ==========================================================================
+       2. LAYOUT CONTAINER & SECTION CARDS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    section.card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-header {
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-gold);
+      padding-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+      letter-spacing: 0.3px;
+    }
+
+    .section-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION & PLAIN <a> ACTION BUTTONS
+       ========================================================================== */
+    .hero {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-gold-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px 18px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--gold-primary);
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-card-inner);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2rem;
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .hero-tagline {
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .hero-actions {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Plain <a> buttons with generous touch targets and zero overlapping layers */
+    .btn-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-gold {
+      background-color: var(--gold-primary);
+      color: #0d2118;
+      border: 1px solid var(--gold-primary);
+    }
+
+    .btn-gold:hover,
+    .btn-gold:focus {
+      background-color: var(--gold-light);
+      border-color: var(--gold-light);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-card-inner);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold-strong);
+    }
+
+    .btn-outline:hover,
+    .btn-outline:focus {
+      background-color: #1b3f2f;
+      border-color: var(--gold-primary);
+    }
+
+    /* ==========================================================================
+       4. INTERACTIVE MENU SECTION
+       ========================================================================== */
+    .search-wrap {
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-gold-strong);
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--gold-primary);
+      outline-offset: 1px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 520px) {
+      .tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-card-inner);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tab-btn.active {
+      background-color: var(--gold-primary);
+      color: #0d2118;
+      border-color: var(--gold-primary);
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .menu-item {
+      background-color: var(--bg-card-inner);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .menu-item-info {
+      flex: 1;
+    }
+
+    .menu-item-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .menu-item-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .sample-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background-color: rgba(212, 168, 83, 0.16);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+    }
+
+    .menu-item-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .menu-item-price {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--gold-primary);
+      white-space: nowrap;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-gold);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px 12px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      background-color: var(--bg-card-inner);
+      border: 1px dashed var(--border-gold);
+      border-radius: var(--radius-md);
+    }
+
+    /* ==========================================================================
+       5. RESERVE A TABLE SECTION
+       ========================================================================== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 480px) {
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-gold-strong);
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      color-scheme: dark;
+    }
+
+    .form-control:focus {
+      outline: 2px solid var(--gold-primary);
+      outline-offset: 1px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gold-primary);
+      background-color: var(--gold-primary);
+      color: #0d2118;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background-color: var(--gold-light);
+    }
+
+    .helper-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .form-error {
+      font-size: 0.82rem;
+      color: #f4a28c;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    /* ==========================================================================
+       6. LOYALTY REWARDS STAMP CARD
+       ========================================================================== */
+    .stamp-card {
+      background-color: var(--bg-card-inner);
+      border: 1px solid var(--border-gold-strong);
+      border-radius: var(--radius-md);
+      padding: 18px 14px;
+      margin-bottom: 14px;
+    }
+
+    .stamp-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .stamp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      justify-items: center;
+    }
+
+    .stamp-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px dashed var(--border-gold-strong);
+      background-color: var(--bg-input);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .stamp-circle.filled {
+      border: 2px solid var(--gold-light);
+      background-color: var(--gold-primary);
+      color: #0d2118;
+      font-size: 1.15rem;
+    }
+
+    .stamp-actions {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-gold-strong);
+      background-color: var(--bg-card-inner);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus {
+      background-color: #1b3f2f;
+    }
+
+    .reward-banner {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(212, 168, 83, 0.16);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+    }
+
+    /* ==========================================================================
+       7. EVENTS & OFFERS SECTION
+       ========================================================================== */
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .event-card {
+      background-color: var(--bg-card-inner);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .event-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .event-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .event-date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+      margin-bottom: 6px;
+    }
+
+    .event-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       8. VISIT US SECTION
+       ========================================================================== */
+    .hours-box {
+      background-color: var(--bg-card-inner);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hours-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .hours-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .features-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .feature-pill {
+      background-color: var(--bg-card-inner);
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       9. FOOTER
+       ========================================================================== */
+    footer {
+      text-align: center;
+      padding: 12px 8px 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+
+    <!-- 1. HERO SECTION -->
+    <header class="hero">
+      <div class="hero-badge">Butwal, Nepal</div>
+      <h1 class="hero-title">Royal Hookah's Cottage</h1>
+      <p class="hero-tagline">Garden dining in Butwal</p>
+
+      <nav class="hero-actions" aria-label="Quick Contact and Directions">
+        <a class="btn-link btn-gold" href="tel:+9779826407008">
+          <span>&#9742;</span>
+          <span>Call</span>
+        </a>
+        <a class="btn-link btn-outline" href="https://www.google.com/maps/search/?api=1&query=MCVQ%2BM88+Butwal" target="_blank" rel="noopener noreferrer">
+          <span>&#9873;</span>
+          <span>Map</span>
+        </a>
+        <a class="btn-link btn-outline" href="https://wa.me/9779826407008" target="_blank" rel="noopener noreferrer">
+          <span>&#9993;</span>
+          <span>WhatsApp</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- 2. INTERACTIVE MENU SECTION -->
+    <section class="card" aria-labelledby="menu-heading">
+      <div class="section-header">
+        <h2 id="menu-heading" class="section-title">Garden Menu</h2>
+        <p class="section-subtitle">Tap a category or search dishes below</p>
+      </div>
+
+      <div class="search-wrap">
+        <label for="menu-search" class="sr-only" style="position:absolute;left:-9999px;">Search menu items</label>
+        <input
+          type="search"
+          id="menu-search"
+          class="search-input"
+          placeholder="Search dishes in this category..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Menu Categories" id="menu-tabs">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="Starters">Starters</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Mains">Mains</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Rice and Noodles">Rice and Noodles</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Drinks">Drinks</button>
+      </div>
+
+      <div id="menu-list" class="menu-list" aria-live="polite"></div>
+    </section>
+
+    <!-- 3. RESERVE A TABLE SECTION -->
+    <section class="card" aria-labelledby="reserve-heading">
+      <div class="section-header">
+        <h2 id="reserve-heading" class="section-title">Reserve a Table</h2>
+        <p class="section-subtitle">Book a cosy garden table for family or friends</p>
+      </div>
+
+      <form id="booking-form" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="guest-name" class="form-label">Your Name</label>
+            <input type="text" id="guest-name" class="form-control" placeholder="e.g. Aarav Sharma" required />
+          </div>
+
+          <div class="form-group">
+            <label for="guest-count" class="form-label">Number of Guests</label>
+            <input type="number" id="guest-count" class="form-control" min="1" max="30" value="2" required />
+          </div>
+
+          <div class="form-group">
+            <label for="booking-date" class="form-label">Date</label>
+            <input type="date" id="booking-date" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label for="booking-time" class="form-label">Time</label>
+            <input type="time" id="booking-time" class="form-control" value="19:00" required />
+          </div>
+        </div>
+
+        <p id="booking-error" class="form-error" role="alert">Please enter your name, date, time, and number of guests.</p>
+
+        <button type="submit" class="btn-primary">Send request on WhatsApp</button>
+        <p class="helper-text">This is a request. The restaurant will confirm on WhatsApp.</p>
+      </form>
+    </section>
+
+    <!-- 4. LOYALTY REWARDS SECTION -->
+    <section class="card" aria-labelledby="loyalty-heading">
+      <div class="section-header">
+        <h2 id="loyalty-heading" class="section-title">Loyalty Rewards</h2>
+        <p class="section-subtitle">Garden Guest Stamp Card</p>
+      </div>
+
+      <div class="stamp-card">
+        <div class="stamp-status-row">
+          <span>Your Stamps</span>
+          <span id="stamp-counter">0 / 8 Collected</span>
+        </div>
+
+        <div class="stamp-grid" id="stamp-grid" aria-label="8 Loyalty Stamp Slots"></div>
+
+        <div id="reward-banner" class="reward-banner">
+          &#9733; 8 Stamps Complete! Show this screen for a free dessert.
+        </div>
+      </div>
+
+      <div class="stamp-actions">
+        <button type="button" id="add-stamp-btn" class="btn-primary">Add stamp</button>
+        <button type="button" id="reset-stamp-btn" class="btn-secondary">Reset</button>
+      </div>
+
+      <p class="helper-text">Demo: collect 8 stamps for a free dessert. Preview only, stamps are saved on this phone.</p>
+    </section>
+
+    <!-- 5. EVENTS AND OFFERS SECTION -->
+    <section class="card" aria-labelledby="events-heading">
+      <div class="section-header">
+        <h2 id="events-heading" class="section-title">Events &amp; Offers</h2>
+        <p class="section-subtitle">Special evenings and seasonal garden gatherings</p>
+      </div>
+
+      <div id="events-list" class="events-list"></div>
+    </section>
+
+    <!-- 6. VISIT US SECTION -->
+    <section class="card" aria-labelledby="visit-heading">
+      <div class="section-header">
+        <h2 id="visit-heading" class="section-title">Visit Us</h2>
+        <p class="section-subtitle">Butwal, Rupandehi, Nepal</p>
+      </div>
+
+      <div class="hours-box">
+        <span class="hours-label">Hours</span>
+        <span class="hours-value">Open daily until 10 PM</span>
+      </div>
+
+      <div class="features-grid" aria-label="Restaurant Features">
+        <span class="feature-pill">&#10003; Garden seating</span>
+        <span class="feature-pill">&#10003; Dine-in</span>
+        <span class="feature-pill">&#10003; Takeaway</span>
+        <span class="feature-pill">&#10003; Reservations accepted</span>
+        <span class="feature-pill">&#10003; Free parking</span>
+        <span class="feature-pill">&#10003; Good for groups</span>
+      </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer>
+      Draft design preview, not yet official
+    </footer>
+
+  </main>
+
+  <script>
+    /* ==========================================================================
+       EASY-TO-EDIT DATA LISTS (Menu Items & Events/Offers)
+       ========================================================================== */
+    const MENU_ITEMS = [
+      // Starters (4 sample items)
+      {
+        category: "Starters",
+        name: "Crispy Garden Paneer Tikka",
+        description: "Char-grilled cottage cheese cubes marinated in hung curd, roasted cumin, and fresh garden mint.",
+        price: "NPR 380",
+        badge: "Sample"
+      },
+      {
+        category: "Starters",
+        name: "Butwal Spicy Chicken Sekuwa",
+        description: "Tender boneless chicken skewers spiced with Timur pepper, garlic, and mustard oil.",
+        price: "NPR 420",
+        badge: "Sample"
+      },
+      {
+        category: "Starters",
+        name: "Steamed Himalayan Veg Momo",
+        description: "Hand-folded dumplings stuffed with spiced cabbage, carrots, and herbs, served with sesame achar.",
+        price: "NPR 220",
+        badge: "Sample"
+      },
+      {
+        category: "Starters",
+        name: "Golden Corn & Cheese Balls",
+        description: "Crisp breadcrumb bites filled with sweet corn kernels, melted mozzarella, and mild green chilies.",
+        price: "NPR 310",
+        badge: "Sample"
+      },
+
+      // Mains (4 sample items)
+      {
+        category: "Mains",
+        name: "Royal Cottage Butter Chicken",
+        description: "Tandoor-roasted chicken simmered in a velvety tomato, cashew, and aromatic fenugreek gravy.",
+        price: "NPR 560",
+        badge: "Sample"
+      },
+      {
+        category: "Mains",
+        name: "Garden Kadai Paneer",
+        description: "Cottage cheese tossed with crunchy bell peppers, onions, and freshly ground coriander seeds.",
+        price: "NPR 480",
+        badge: "Sample"
+      },
+      {
+        category: "Mains",
+        name: "Slow-Cooked Local Mutton Curry",
+        description: "Traditional home-style Nepali goat curry cooked with whole garam masala and fresh coriander.",
+        price: "NPR 650",
+        badge: "Sample"
+      },
+      {
+        category: "Mains",
+        name: "Smoky Dal Makhani",
+        description: "Black lentils slow-simmered overnight with ginger, garlic, cream, and a touch of butter.",
+        price: "NPR 390",
+        badge: "Sample"
+      },
+
+      // Rice and Noodles (4 sample items)
+      {
+        category: "Rice and Noodles",
+        name: "Royal Chicken Dum Biryani",
+        description: "Fragrant long-grain basmati rice layered with spiced chicken, saffron milk, and fried onions.",
+        price: "NPR 520",
+        badge: "Sample"
+      },
+      {
+        category: "Rice and Noodles",
+        name: "Garden Vegetable Pulao",
+        description: "Aromatic basmati rice tossed with seasonal garden vegetables, cashews, and mild whole spices.",
+        price: "NPR 340",
+        badge: "Sample"
+      },
+      {
+        category: "Rice and Noodles",
+        name: "Wok-Tossed Chicken Chowmein",
+        description: "Stir-fried noodles with shredded chicken, crisp cabbage, carrots, and savory soy-garlic sauce.",
+        price: "NPR 280",
+        badge: "Sample"
+      },
+      {
+        category: "Rice and Noodles",
+        name: "Schezwan Mixed Fried Rice",
+        description: "Smoky wok-fried rice with chicken, egg, mixed vegetables, and house-made chili-garlic paste.",
+        price: "NPR 360",
+        badge: "Sample"
+      },
+
+      // Drinks (4 sample items)
+      {
+        category: "Drinks",
+        name: "Fresh Mint Garden Cooler",
+        description: "Crushed garden mint leaves, fresh lime juice, brown sugar, and chilled sparkling soda.",
+        price: "NPR 210",
+        badge: "Sample"
+      },
+      {
+        category: "Drinks",
+        name: "Golden Mango Lassi",
+        description: "Thick chilled yogurt blended with sweet ripe mango pulp and a pinch of green cardamom.",
+        price: "NPR 240",
+        badge: "Sample"
+      },
+      {
+        category: "Drinks",
+        name: "Spiced Masala Chiya",
+        description: "Rich Nepali milk tea brewed with crushed ginger, cardamom pods, cinnamon, and cloves.",
+        price: "NPR 120",
+        badge: "Sample"
+      },
+      {
+        category: "Drinks",
+        name: "Iced Peach & Lemon Tea",
+        description: "Refreshing house-brewed black tea infused with sweet peach nectar and fresh lemon slices.",
+        price: "NPR 230",
+        badge: "Sample"
+      }
+    ];
+
+    const EVENTS_AND_OFFERS = [
+      {
+        title: "Acoustic Garden Fridays",
+        date: "Every Friday • 6:30 PM – 9:30 PM",
+        description: "Unwind under the garden lights with live acoustic Nepali and Hindi classics alongside our evening grill platter.",
+        badge: "Sample"
+      },
+      {
+        title: "Weekend Family Feast Combo",
+        date: "Saturdays & Sundays • All Day",
+        description: "Share a curated 4-person garden table spread with starters, biryani, curries, and complimentary desserts.",
+        badge: "Sample"
+      },
+      {
+        title: "Evening Tea & Starter Hour",
+        date: "Daily • 4:00 PM – 6:00 PM",
+        description: "Enjoy a complimentary pot of Spiced Masala Chiya when ordering any two starters from our garden kitchen.",
+        badge: "Sample"
+      }
+    ];
+
+    /* ==========================================================================
+       APP LOGIC (Menu Tabs + Search, WhatsApp Booking, Loyalty Stamps, Events)
+       ========================================================================== */
+    (function () {
+      // --- 1. INTERACTIVE MENU ---
+      let activeCategory = "Starters";
+      let searchQuery = "";
+
+      const menuListEl = document.getElementById("menu-list");
+      const menuTabsEl = document.getElementById("menu-tabs");
+      const menuSearchEl = document.getElementById("menu-search");
+
+      function renderMenu() {
+        const query = searchQuery.trim().toLowerCase();
+        const filtered = MENU_ITEMS.filter(function (item) {
+          const matchesCategory = item.category === activeCategory;
+          const matchesSearch =
+            !query ||
+            item.name.toLowerCase().includes(query) ||
+            item.description.toLowerCase().includes(query);
+          return matchesCategory && matchesSearch;
+        });
+
+        menuListEl.innerHTML = "";
+
+        if (filtered.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = 'No dishes matched "' + searchQuery + '" in ' + activeCategory + ".";
+          menuListEl.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(function (item) {
+          const card = document.createElement("article");
+          card.className = "menu-item";
+
+          const info = document.createElement("div");
+          info.className = "menu-item-info";
+
+          const header = document.createElement("div");
+          header.className = "menu-item-header";
+
+          const name = document.createElement("h3");
+          name.className = "menu-item-name";
+          name.textContent = item.name;
+
+          const badge = document.createElement("span");
+          badge.className = "sample-tag";
+          badge.textContent = item.badge || "Sample";
+
+          header.appendChild(name);
+          header.appendChild(badge);
+
+          const desc = document.createElement("p");
+          desc.className = "menu-item-desc";
+          desc.textContent = item.description;
+
+          info.appendChild(header);
+          info.appendChild(desc);
+
+          const price = document.createElement("div");
+          price.className = "menu-item-price";
+          price.textContent = item.price;
+
+          card.appendChild(info);
+          card.appendChild(price);
+          menuListEl.appendChild(card);
+        });
+      }
+
+      menuTabsEl.addEventListener("click", function (event) {
+        const btn = event.target.closest(".tab-btn");
+        if (!btn) return;
+
+        activeCategory = btn.getAttribute("data-category");
+
+        const allTabs = menuTabsEl.querySelectorAll(".tab-btn");
+        allTabs.forEach(function (tab) {
+          const isSelected = tab === btn;
+          tab.classList.toggle("active", isSelected);
+          tab.setAttribute("aria-selected", isSelected ? "true" : "false");
+        });
+
+        renderMenu();
+      });
+
+      menuSearchEl.addEventListener("input", function (event) {
+        searchQuery = event.target.value;
+        renderMenu();
+      });
+
+      // --- 2. RESERVE A TABLE ON WHATSAPP ---
+      const bookingForm = document.getElementById("booking-form");
+      const bookingDateInput = document.getElementById("booking-date");
+      const bookingError = document.getElementById("booking-error");
+
+      // Set default date to today for convenience
+      const todayIso = new Date().toISOString().split("T")[0];
+      if (bookingDateInput) {
+        bookingDateInput.value = todayIso;
+        bookingDateInput.min = todayIso;
+      }
+
+      bookingForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("guest-name").value.trim();
+        const guests = document.getElementById("guest-count").value.trim();
+        const date = document.getElementById("booking-date").value;
+        const time = document.getElementById("booking-time").value;
+
+        if (!name || !guests || !date || !time) {
+          bookingError.style.display = "block";
+          return;
+        }
+
+        bookingError.style.display = "none";
+
+        const message =
+          "Hello Royal Hookah's Cottage! I would like to request a table reservation:\n" +
+          "Name: " + name + "\n" +
+          "Date: " + date + "\n" +
+          "Time: " + time + "\n" +
+          "Guests: " + guests;
+
+        const whatsappUrl = "https://wa.me/9779826407008?text=" + encodeURIComponent(message);
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      });
+
+      // --- 3. LOYALTY REWARDS STAMP CARD ---
+      const STORAGE_KEY = "rhc_butwal_demo_stamps";
+      const MAX_STAMPS = 8;
+      let stampCount = 0;
+
+      const stampGridEl = document.getElementById("stamp-grid");
+      const stampCounterEl = document.getElementById("stamp-counter");
+      const rewardBannerEl = document.getElementById("reward-banner");
+      const addStampBtn = document.getElementById("add-stamp-btn");
+      const resetStampBtn = document.getElementById("reset-stamp-btn");
+
+      function loadStamps() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          const parsed = parseInt(saved, 10);
+          if (!isNaN(parsed) && parsed >= 0 && parsed <= MAX_STAMPS) {
+            stampCount = parsed;
+          }
+        } catch (err) {
+          // Ignore storage errors in restricted environments
+        }
+      }
+
+      function saveStamps() {
+        try {
+          localStorage.setItem(STORAGE_KEY, String(stampCount));
+        } catch (err) {
+          // Ignore storage errors in restricted environments
+        }
+      }
+
+      function renderStamps() {
+        stampGridEl.innerHTML = "";
+        for (let i = 1; i <= MAX_STAMPS; i++) {
+          const circle = document.createElement("div");
+          const isFilled = i <= stampCount;
+          circle.className = "stamp-circle" + (isFilled ? " filled" : "");
+          circle.textContent = isFilled ? "\u2605" : String(i);
+          circle.setAttribute("aria-label", isFilled ? "Stamp " + i + " collected" : "Empty slot " + i);
+          stampGridEl.appendChild(circle);
+        }
+
+        stampCounterEl.textContent = stampCount + " / " + MAX_STAMPS + " Collected";
+        rewardBannerEl.style.display = stampCount >= MAX_STAMPS ? "block" : "none";
+      }
+
+      addStampBtn.addEventListener("click", function () {
+        if (stampCount < MAX_STAMPS) {
+          stampCount += 1;
+          saveStamps();
+          renderStamps();
+        }
+      });
+
+      resetStampBtn.addEventListener("click", function () {
+        stampCount = 0;
+        saveStamps();
+        renderStamps();
+      });
+
+      // --- 4. EVENTS & OFFERS ---
+      const eventsListEl = document.getElementById("events-list");
+
+      function renderEvents() {
+        eventsListEl.innerHTML = "";
+        EVENTS_AND_OFFERS.forEach(function (ev) {
+          const card = document.createElement("article");
+          card.className = "event-card";
+
+          const top = document.createElement("div");
+          top.className = "event-top";
+
+          const title = document.createElement("h3");
+          title.className = "event-title";
+          title.textContent = ev.title;
+
+          const badge = document.createElement("span");
+          badge.className = "sample-tag";
+          badge.textContent = ev.badge || "Sample";
+
+          top.appendChild(title);
+          top.appendChild(badge);
+
+          const date = document.createElement("div");
+          date.className = "event-date";
+          date.textContent = ev.date;
+
+          const desc = document.createElement("p");
+          desc.className = "event-desc";
+          desc.textContent = ev.description;
+
+          card.appendChild(top);
+          card.appendChild(date);
+          card.appendChild(desc);
+          eventsListEl.appendChild(card);
+        });
+      }
+
+      // Initialize all sections
+      renderMenu();
+      loadStamps();
+      renderStamps();
+      renderEvents();
+    })();
+  </script>
+</body>
+  </html>
